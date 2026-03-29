@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: nodejs-docker-kubernetes-deployment
+  name: nodejs-docker-kubernetes-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: nodejs-docker-kubernetes-deployment   # ✅ FIXED
+
+  template:
+    metadata:
+      labels:
+        app: nodejs-docker-kubernetes-deployment
+
+    spec:
+      containers:
+      - name: nodejs-docker-kubernetes-deployment
+        image: imjarvis/nodejs-docker-kubernetes-deployment:1.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000

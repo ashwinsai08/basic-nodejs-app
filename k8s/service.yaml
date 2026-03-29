@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nodejs-docker-kubernetes-deployment-service
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 3000
+  selector:
+    app: nodejs-docker-kubernetes-deployment
+  type: LoadBalancer
+status:
+  loadBalancer: {}
